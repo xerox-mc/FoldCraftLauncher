@@ -142,7 +142,7 @@
                 android:clipChildren="false"
                 android:clipToPadding="false"
                 android:focusable="true"
-                app:layout_constraintBottom_toTopOf="@id/version_card"
+                app:layout_constraintBottom_toTopOf="@id/mods_shortcut"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/download_wave_progress">
@@ -187,6 +187,42 @@
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.tungsten.fcllibrary.component.view.FCLTextView
+                android:id="@+id/mods_shortcut"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginHorizontal="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/xerox_mods"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/version_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/about_shortcut"
+                app:use_theme_color="true" />
+
+            <com.tungsten.fcllibrary.component.view.FCLTextView
+                android:id="@+id/about_shortcut"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginHorizontal="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/xerox_about"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/version_card"
+                app:layout_constraintStart_toEndOf="@id/mods_shortcut"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:use_theme_color="true" />
 
             <!-- 版本卡片：图标 + 版本名 + 组件摘要，点击进入版本选择，齿轮进入版本设置 -->
             <androidx.constraintlayout.widget.ConstraintLayout

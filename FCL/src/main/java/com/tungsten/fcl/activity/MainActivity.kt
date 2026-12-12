@@ -164,7 +164,7 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
         binding = ActivityMainBinding.inflate(layoutInflater)
         sharedPreferences = getSharedPreferences("launcher", MODE_PRIVATE)
         setContentView(binding.root)
-        swapMenus = sharedPreferences.getBoolean("swapMenus", false)
+        swapMenus = sharedPreferences.getBoolean("swapMenus", true)
         applyMenuPosition()
         // 协议版本更新后，进程被回收再由系统直接恢复主界面时不会经过启动页：回到启动页重新确认
         if (!LegalAgreement.isAccepted(this)) {
@@ -354,7 +354,7 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                     startActivity(Intent(this@MainActivity, ShellActivity::class.java))
                     true
                 }
-                UpdateChecker.getInstance().checkAuto(this@MainActivity).start()
+                // Upstream auto-update disabled in this modified build
                 if (!checkNotificationPermission() && getSharedPreferences(
                         "launcher",
                         MODE_PRIVATE
@@ -374,6 +374,24 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                 }
                 if (!modpackHandled) {
                     handleModpack(intent)
+                }
+                modsShortcut.setOnClickListener {
+                    download.setSelected(true)
+                    uiLayout.postDelayed(300L) { uiManager.downloadUI.tabLayout?.getTabAt(2)?.select() }
+                }
+                aboutShortcut.setOnClickListener {
+                    FCLAlertDialog.Builder(this@MainActivity)
+                        .setMessage(getString(R.string.about_desc))
+                        .setPositiveButton(getString(R.string.xerox_tutorial_title)) {
+                            FCLAlertDialog.Builder(this@MainActivity)
+                                .setMessage(getString(R.string.xerox_tutorial))
+                                .setPositiveButton {}
+                                .create()
+                                .show()
+                        }
+                        .setNegativeButton {}
+                        .create()
+                        .show()
                 }
                 setupAccountDisplay()
                 setupVersionDisplay()

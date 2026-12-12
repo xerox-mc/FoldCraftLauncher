@@ -304,7 +304,7 @@ class LauncherSettingAdapter(
             ),
             Row.SwitchRow(
                 R.string.settings_launcher_swap_menus,
-                { prefs.getBoolean("swapMenus", false) },
+                { prefs.getBoolean("swapMenus", true) },
                 LauncherSettingTag.SWITCH_SWAP_MENUS,
                 R.string.settings_launcher_swap_menus_desc,
                 group = SettingGroup.Launcher

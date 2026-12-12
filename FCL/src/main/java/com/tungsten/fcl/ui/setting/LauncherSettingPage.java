@@ -98,7 +98,8 @@ public class LauncherSettingPage extends FCLPage implements LauncherSettingAdapt
     public void onButtonClick(LauncherSettingTag tag) {
         switch (tag) {
             case CHECK_UPDATE:
-                if (!UpdateChecker.getInstance().isChecking()) {
+                // Upstream updates are disabled in this modified build
+                if (false) {
                     UpdateChecker.getInstance().checkManually(getContext()).whenComplete(Schedulers.androidUIThread(), e -> {
                         if (e != null) {
                             FCLAlertDialog.Builder builder = new FCLAlertDialog.Builder(getContext());
