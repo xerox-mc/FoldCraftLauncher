@@ -1730,4 +1730,7 @@
     <string name="xerox_about" translatable="false">About</string>
     <string name="xerox_based_fcl" translatable="false">Fold Craft Launcher (original)</string>
     <string name="xerox_based_pojav" translatable="false">PojavLauncher</string>
+    <string name="xerox_clicker" translatable="false">Auto Clicker</string>
+    <string name="xerox_clicker_point" translatable="false">حط النقطة</string>
+    <string name="xerox_clicker_toggle" translatable="false">Start / Stop</string>
 </resources>

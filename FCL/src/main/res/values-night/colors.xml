@@ -2,5 +2,7 @@
 <resources>
     <color name="primary_text">#FFFFFF</color>
     <!-- 原 FCLLibrary 模块颜色（模块已并入 FCL） -->
-    <color name="dialog_background">#232323</color>
+    <color name="dialog_background">#2B1414</color>
+    <color name="ui_bg_color">#99501C1C</color>
+    <color name="right_menu_color">#B3501C1C</color>
 </resources>

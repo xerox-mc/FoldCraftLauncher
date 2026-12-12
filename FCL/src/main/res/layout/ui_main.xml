@@ -88,10 +88,32 @@
         android:id="@+id/skin_viewer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/upload_skin"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.8"
+        app:layout_constraintHeight_percent="0.7"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintWidth_percent="0.5" />
+
+    <com.tungsten.fcllibrary.component.view.FCLButton
+        android:id="@+id/upload_skin"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Upload Skin"
+        app:ripple="true"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/theme_picker" />
+
+    <com.tungsten.fcllibrary.component.view.FCLButton
+        android:id="@+id/theme_picker"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="الثيم والأداء"
+        app:ripple="true"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/upload_skin"
+        app:layout_constraintStart_toStartOf="@id/skin_viewer" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

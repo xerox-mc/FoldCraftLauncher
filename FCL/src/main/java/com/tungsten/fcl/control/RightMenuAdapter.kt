@@ -37,7 +37,7 @@ enum class RightMenuCategory(@param:StringRes val titleRes: Int) {
 /** 右菜单功能项标签，交互回调按此分发 */
 enum class RightMenuTag {
     // 功能
-    LOCK_VIEW, HIDE_VIEW, SHOW_FPS, OPEN_MULTIPLAYER, OPEN_QUICK_INPUT, OPEN_SEND_KEY, FULLSCREEN,
+    LOCK_VIEW, HIDE_VIEW, SHOW_FPS, OPEN_MULTIPLAYER, OPEN_QUICK_INPUT, OPEN_SEND_KEY, AUTOCLICK_POINT, AUTOCLICK_TOGGLE, FULLSCREEN,
     SOFT_KEYBOARD_ADJUST, IME_MAGNIFIER_AUTO_SHOW,
     ITEM_BAR_WIDTH, ITEM_BAR_HEIGHT, WINDOW_SCALE, CURSOR_OFFSET,
 
@@ -172,6 +172,14 @@ class RightMenuAdapter(
             } else {
                 null
             },
+            Row.ButtonRow(
+                R.string.xerox_clicker,
+                listOf(R.string.xerox_clicker_point to RightMenuTag.AUTOCLICK_POINT)
+            ),
+            Row.ButtonRow(
+                R.string.xerox_clicker,
+                listOf(R.string.xerox_clicker_toggle to RightMenuTag.AUTOCLICK_TOGGLE)
+            ),
             Row.ButtonRow(
                 R.string.menu_settings_quick_input,
                 listOf(R.string.menu_settings_quick_input_button to RightMenuTag.OPEN_QUICK_INPUT)

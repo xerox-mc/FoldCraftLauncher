@@ -68,6 +68,20 @@ public class ModGameVersionAdapter extends FCLAdapter {
             viewHolder = (ViewHolder) view.getTag();
         }
         viewHolder.parent.setOnClickListener(v -> callback.onSelect(list.get(i)));
+        // Recommended (compatible) version is green
+        if (list.get(i).contains(getContext().getString(R.string.recommend_version))) {
+            android.graphics.drawable.GradientDrawable green = new android.graphics.drawable.GradientDrawable();
+            green.setColor(0xFF2E7D32);
+            green.setCornerRadius(8 * getContext().getResources().getDisplayMetrics().density);
+            viewHolder.parent.setForeground(null);
+            viewHolder.version.setBackground(green);
+            viewHolder.version.setAutoTint(false);
+            viewHolder.version.setTextColor(android.graphics.Color.WHITE);
+        } else {
+            viewHolder.version.setBackground(null);
+            viewHolder.version.setAutoTint(true);
+            viewHolder.version.setTextColor(ThemeEngine.getInstance().getTheme().getAutoTint());
+        }
         viewHolder.version.setText((list.get(i).contains(getContext().getString(R.string.recommend_version)) ? "" : "Minecraft ") + list.get(i));
         return view;
     }

@@ -70,6 +70,25 @@ public class MainUI extends FCLCommonUI implements View.OnClickListener {
         hide.setOnClickListener(this);
 
         skinViewer = findViewById(R.id.skin_viewer);
+        findViewById(R.id.upload_skin).setOnClickListener(v -> {
+            if (Accounts.getSelectedAccount() == null) {
+                android.widget.Toast.makeText(getContext(), "ضيف حساب الأول", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            com.tungsten.fcl.ui.account.SkinShortcut.upload(getContext(), Accounts.getSelectedAccount(),
+                    () -> skinLoader.load(Accounts.getSelectedAccount(), false));
+        });
+        findViewById(R.id.theme_picker).setOnClickListener(v -> {
+            String[] names = {"أحمر", "أزرق", "أخضر", "بنفسجي", "ذهبي", "عجلة الألوان", "وضع الأداء"};
+            int[] colors = {0xFFE53935, 0xFF1E88E5, 0xFF43A047, 0xFF8E24AA, 0xFFFFA000};
+            new androidx.appcompat.app.AlertDialog.Builder(getContext())
+                    .setItems(names, (d, i) -> {
+                        if (i == 5) { com.tungsten.fcl.xerox.ColorWheel.show(getContext()); return; }
+                        if (i == 6) { com.tungsten.fcl.xerox.Performance.show(getContext()); return; }
+                        ThemeEngine.getInstance().applyAndSave(getContext(), colors[i]);
+                        ThemeEngine.getInstance().applyAndSaveDark(getContext(), colors[i]);
+                    }).show();
+        });
         renderer = new SkinRenderer(getContext());
         skinViewer.setRenderer(renderer, 5f);
         skinLoader = new SkinTextureLoader(renderer);

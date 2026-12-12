@@ -1245,6 +1245,12 @@ public class GameMenu implements MenuCallback, FCLBridgeCallback {
             case OPEN_QUICK_INPUT:
                 openQuickInput();
                 break;
+            case AUTOCLICK_POINT:
+                com.tungsten.fcl.xerox.AutoClicker.place(getActivity());
+                break;
+            case AUTOCLICK_TOGGLE:
+                com.tungsten.fcl.xerox.AutoClicker.toggle(getActivity(), getInput());
+                break;
             case OPEN_SEND_KEY: {
                 ObservableList<Integer> list = FXCollections.observableList(new ArrayList<>());
                 new SelectKeycodeDialog(getActivity(), list, false, true, (dialog) -> {
