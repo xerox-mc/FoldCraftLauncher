@@ -277,6 +277,7 @@ public class VersionInstallInfoPage extends FCLPage implements View.OnClickListe
                         });
 
                 TaskDialog pane = new TaskDialog(getContext(), new TaskCancellationAction(AppCompatDialog::dismiss));
+                pane.allowBackground();
                 pane.setTitle(getContext().getString(R.string.install_new_game));
                 Schedulers.androidUIThread().execute(() -> {
                     TaskExecutor executor = task.executor(new TaskListener() {

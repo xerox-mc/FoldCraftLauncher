@@ -372,6 +372,24 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                         .create()
                         .show()
                 }
+                val power = getSystemService(POWER_SERVICE) as android.os.PowerManager
+                if (!power.isIgnoringBatteryOptimizations(packageName)) {
+                    FCLAlertDialog.Builder(this@MainActivity)
+                        .setMessage("اسمح للانشر يشتغل في الخلفية من غير قيود عشان التحميل ما يقفش.")
+                        .setPositiveButton {
+                            runCatching {
+                                startActivity(
+                                    Intent(
+                                        android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                        android.net.Uri.parse("package:$packageName")
+                                    )
+                                )
+                            }
+                        }
+                        .setNegativeButton {}
+                        .create()
+                        .show()
+                }
                 if (!modpackHandled) {
                     handleModpack(intent)
                 }

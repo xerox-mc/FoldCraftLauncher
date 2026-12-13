@@ -51,6 +51,13 @@ public class TaskDialog extends FCLDialog implements View.OnClickListener {
     private TaskListPane taskListPane;
     private ListView taskListView;
 
+    /** Hides the dialog; the task keeps running. */
+    public void allowBackground() {
+        View button = findViewById(R.id.background_install);
+        button.setVisibility(View.VISIBLE);
+        button.setOnClickListener(v -> dismiss());
+    }
+
     @SuppressLint("DefaultLocale")
     public TaskDialog(@NonNull Context context, @NotNull TaskCancellationAction cancel) {
         super(context);

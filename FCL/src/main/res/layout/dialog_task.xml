@@ -59,6 +59,13 @@
             android:layout_weight="1"/>
 
         <com.tungsten.fcllibrary.component.view.FCLButton
+            android:id="@+id/background_install"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Install in background"
+            android:visibility="gone" />
+
+        <com.tungsten.fcllibrary.component.view.FCLButton
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/dialog_negative"

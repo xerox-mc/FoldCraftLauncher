@@ -23,28 +23,44 @@ import kotlin.math.*
 
 /** Launcher settings only: nothing on the device or processor is changed. */
 object Performance {
+    // name to tier: 0 = entry, 1 = mid, 2 = high
+    private val chips = linkedMapOf(
+        "MediaTek Helio" to listOf("A22 / A25 / P22 / P35" to 0, "G25 / G35 / G36 / G37" to 0, "G70 / G80 / G81 / G85 / G88" to 1, "G90 / G91 / G95 / G96 / G99 / G100" to 1),
+        "MediaTek Dimensity" to listOf("700 / 720 / 6020 / 6080 / 6100 / 6300" to 1, "800 / 900 / 1000 / 7000" to 1, "1100 / 1200 / 1300 / 8000 / 8100" to 2, "8200 / 8300 / 8400 / 9000+" to 2),
+        "Snapdragon" to listOf("4xx / 4 Gen" to 0, "6xx / 6 Gen" to 1, "7xx / 7 Gen" to 1, "845 / 855 / 865 / 870" to 2, "888 / 8 Gen / 8 Elite" to 2),
+        "Samsung Exynos" to listOf("850 / 7884 / 7904" to 0, "9610 / 9611 / 1280 / 1330" to 1, "1380 / 1480 / 1580" to 1, "990 / 2100 / 2200 / 2400 / 2500" to 2),
+        "Unisoc" to listOf("SC9863A / T310 / T606" to 0, "T610 / T616 / T618 / T620" to 0, "T750 / T760 / T820" to 1)
+    )
+
     @JvmStatic
     fun show(context: Context) {
+        val brands = chips.keys.toTypedArray()
+        AlertDialog.Builder(context).setTitle("نوع المعالج").setItems(brands) { _, b ->
+            val list = chips.getValue(brands[b])
+            AlertDialog.Builder(context).setTitle(brands[b])
+                .setItems(list.map { it.first }.toTypedArray()) { _, c -> askRam(context, list[c].second) }
+                .show()
+        }.show()
+    }
+
+    private fun askRam(context: Context, tier: Int) {
+        val sizes = intArrayOf(2, 4, 6, 8, 12, 16)
         val info = ActivityManager.MemoryInfo()
         (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
-        val ram = (info.totalMem / 1048576).toInt()
+        val real = (info.totalMem / 1048576).toInt()
         val free = StatFs(Environment.getExternalStorageDirectory().path).availableBytes / (1L shl 30)
-        val names = arrayOf(
-            "Helio G25/G35/P22, Unisoc, Exynos 850",
-            "Helio G80-G99, Dimensity 700/6100, Exynos 1280/1380",
-            "Dimensity 8000/9000, Exynos 2200+, Snapdragon 8"
-        )
         AlertDialog.Builder(context)
-            .setTitle("RAM ${(ram + 512) / 1024}GB | فاضي ${free}GB")
-            .setItems(names) { _, i ->
-                val memory = min(intArrayOf(1536, 2560, 4096)[i], ram * 2 / 5)
+            .setTitle("الرام (فاضي ${free}GB)")
+            .setItems(sizes.map { "$it GB" }.toTypedArray()) { _, i ->
+                // never give the game more than 45% of the real RAM
+                val memory = min(intArrayOf(768, 1536, 2560, 3072, 4096, 6144)[i], real * 45 / 100)
                 Profiles.getSelectedProfile().globalVersionSetting.apply {
                     isAutoMemory = false
                     maxMemory = memory
                 }
                 val file = File(FCLPath.FILES_DIR, "menu_setting.json")
                 val json = runCatching { JSONObject(file.readText()) }.getOrDefault(JSONObject())
-                json.put("windowScale", doubleArrayOf(0.6, 0.8, 1.0)[i])
+                json.put("windowScale", if (sizes[i] <= 2) 0.5 else doubleArrayOf(0.6, 0.8, 1.0)[tier])
                 runCatching { file.writeText(json.toString()) }
                 Toast.makeText(context, "اتظبط: ${memory}MB", Toast.LENGTH_LONG).show()
             }.show()
