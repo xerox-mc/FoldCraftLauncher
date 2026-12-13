@@ -1,6 +1,7 @@
 package com.tungsten.fcl.control.view
 
 import android.content.Context
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import com.tungsten.fcl.R
@@ -22,6 +23,24 @@ class ControlEditBar(context: Context) : LinearLayout(context) {
     }
 
     private var listener: Listener? = null
+    private val actionButtons = ArrayList<FCLButton>()
+
+    /**
+     * The selected profile changes control density only; actual positioning is always
+     * clamped to the live game window, so both profiles remain safe on resized windows.
+     */
+    fun applyDeviceProfile(tablet: Boolean) {
+        val density = resources.displayMetrics.density
+        val horizontal = if (tablet) (12 * density).toInt() else (7 * density).toInt()
+        val vertical = if (tablet) (8 * density).toInt() else (5 * density).toInt()
+        val textSp = if (tablet) 14f else 11f
+        actionButtons.forEach { button ->
+            button.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSp)
+            button.setPadding(horizontal, vertical, horizontal, vertical)
+            button.minimumHeight = (if (tablet) 40f else 34f).let { (it * density).toInt() }
+        }
+        requestLayout()
+    }
 
     fun setListener(listener: Listener) {
         this.listener = listener
@@ -59,6 +78,7 @@ class ControlEditBar(context: Context) : LinearLayout(context) {
                 .inflate(R.layout.item_control_edit_bar_button, this, false) as FCLButton
             button.text = context.getString(textRes)
             button.setOnClickListener { action.run() }
+            actionButtons.add(button)
             addView(button)
         }
     }

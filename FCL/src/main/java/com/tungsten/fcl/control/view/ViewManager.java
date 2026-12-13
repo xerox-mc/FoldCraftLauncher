@@ -16,6 +16,7 @@ import com.tungsten.fcl.control.data.ControlViewGroup;
 import com.tungsten.fcl.control.data.CustomControl;
 import com.tungsten.fcl.setting.Controller;
 import com.tungsten.fcl.setting.Controllers;
+import com.tungsten.fcl.xerox.XeroxDeviceMode;
 import com.tungsten.fcllibrary.component.dialog.FCLAlertDialog;
 import com.tungsten.fcllibrary.ui.ProgressDialog;
 import com.tungsten.fcllibrary.util.ConvertUtils;
@@ -108,28 +109,88 @@ private long loadDialogShowTime = 0;
         }
     }
 
-    /** 操作栏定位：控件下方居中（防出屏，底部放不下时移到上方） */
+    /** 操作栏定位：使用当前游戏窗口尺寸，等待真实测量完成后再定位。 */
     private void positionEditBar(CustomView view) {
-        View target = (View) view;
+        if (editBar == null || view == null) return;
+        final View target = (View) view;
+        if (!target.isAttachedToWindow()) return;
+
         editBar.showAnimated();
+        editBar.requestLayout();
         editBar.post(() -> {
-            if (editBar.getVisibility() != View.VISIBLE || editBar.getMeasuredWidth() == 0) {
+            if (selectedView != view || !target.isAttachedToWindow()
+                    || editBar.getParent() != gameMenu.getBaseLayout()) {
                 return;
             }
-            int barWidth = editBar.getMeasuredWidth();
-            int barHeight = editBar.getMeasuredHeight();
-            int margin = (int) (24 * gameMenu.getActivity().getResources().getDisplayMetrics().density);
-            int screenW = gameMenu.getBaseLayout().getWidth();
-            int screenH = gameMenu.getBaseLayout().getHeight();
-            float x = target.getX() + target.getWidth() / 2f - barWidth / 2f;
-            x = Math.max(0, Math.min(screenW - barWidth, x));
-            float y = target.getY() + target.getHeight() + margin;
-            if (y + barHeight > screenH) {
-                y = target.getY() - margin - barHeight;
+            if (editBar.getMeasuredWidth() <= 0 || editBar.getMeasuredHeight() <= 0
+                    || gameMenu.getBaseLayout().getWidth() <= 0
+                    || gameMenu.getBaseLayout().getHeight() <= 0) {
+                waitForEditBarLayout(view);
+                return;
             }
-            editBar.setX(Math.max(0, x));
-            editBar.setY(Math.max(0, y));
+            positionEditBarNow(view);
         });
+    }
+
+    private boolean waitingForEditBarLayout = false;
+
+    /** 等待首帧/窗口尺寸变化后的有效测量，避免测量值为 0 时操作栏永久不显示。 */
+    private void waitForEditBarLayout(CustomView view) {
+        if (waitingForEditBarLayout || editBar == null) return;
+        waitingForEditBarLayout = true;
+        final android.view.ViewTreeObserver observer = editBar.getViewTreeObserver();
+        observer.addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                if (editBar == null) return;
+                if (editBar.getMeasuredWidth() > 0 && editBar.getMeasuredHeight() > 0
+                        && gameMenu.getBaseLayout().getWidth() > 0
+                        && gameMenu.getBaseLayout().getHeight() > 0) {
+                    if (editBar.getViewTreeObserver().isAlive()) {
+                        editBar.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    }
+                    waitingForEditBarLayout = false;
+                    if (selectedView == view) positionEditBarNow(view);
+                }
+            }
+        });
+        editBar.requestLayout();
+    }
+
+    private void positionEditBarNow(CustomView view) {
+        if (editBar == null || selectedView != view || !((View) view).isAttachedToWindow()) return;
+        int screenW = gameMenu.getBaseLayout().getWidth();
+        int screenH = gameMenu.getBaseLayout().getHeight();
+        if (screenW <= 0 || screenH <= 0) return;
+
+        float density = gameMenu.getActivity().getResources().getDisplayMetrics().density;
+        int margin = Math.max(1, (int) (8 * density));
+        int barWidth = editBar.getMeasuredWidth();
+        int barHeight = editBar.getMeasuredHeight();
+        if (barWidth <= 0 || barHeight <= 0) return;
+
+        float scale = Math.min(1f, Math.min(
+                (screenW - 2f * margin) / barWidth,
+                (screenH - 2f * margin) / barHeight));
+        scale = Math.max(0.1f, scale);
+        editBar.setPivotX(0f);
+        editBar.setPivotY(0f);
+        editBar.setScaleX(scale);
+        editBar.setScaleY(scale);
+
+        float shownWidth = barWidth * scale;
+        float shownHeight = barHeight * scale;
+        View target = (View) view;
+        float x = target.getX() + target.getWidth() / 2f - shownWidth / 2f;
+        x = Math.max(margin, Math.min(screenW - margin - shownWidth, x));
+        float y = target.getY() + target.getHeight() + margin;
+        if (y + shownHeight > screenH - margin) {
+            y = target.getY() - margin - shownHeight;
+        }
+        y = Math.max(margin, Math.min(screenH - margin - shownHeight, y));
+        editBar.setX(x);
+        editBar.setY(y);
+        editBar.bringToFront();
     }
 
     /**
@@ -154,6 +215,7 @@ private long loadDialogShowTime = 0;
 
     private void setupEditBar() {
         editBar = new ControlEditBar(gameMenu.getActivity());
+        editBar.applyDeviceProfile(XeroxDeviceMode.isTablet(gameMenu.getActivity()));
         // 远高于按键的 z 序，低于菜单悬浮球
         editBar.setElevation(1500f);
         editBar.setVisibility(View.GONE);
@@ -187,7 +249,15 @@ private long loadDialogShowTime = 0;
                 crossGroup();
             }
         });
+        editBar.setLayoutParams(new android.widget.RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         gameMenu.getBaseLayout().addView(editBar);
+        gameMenu.getBaseLayout().addOnLayoutChangeListener((v, left, top, right, bottom,
+                                                            oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (selectedView != null && editBar != null && editBar.getVisibility() == View.VISIBLE) {
+                positionEditBar(selectedView);
+            }
+        });
     }
 
     /** 打开选中控件的编辑对话框（设置/复制/删除中的"设置"） */

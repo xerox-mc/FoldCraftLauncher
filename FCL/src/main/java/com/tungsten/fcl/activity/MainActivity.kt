@@ -72,6 +72,7 @@ import com.tungsten.fcl.ui.version.VersionListViewModel
 import com.tungsten.fcl.ui.version.Versions
 import com.tungsten.fcl.upgrade.UpdateChecker
 import com.tungsten.fcl.util.LegalAgreement
+import com.tungsten.fcl.xerox.XeroxDeviceMode
 import com.tungsten.fclauncher.utils.FCLPath
 import com.tungsten.fclcore.auth.Account
 import com.tungsten.fclcore.auth.authlibinjector.AuthlibInjectorAccount
@@ -172,6 +173,8 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
             finish()
             return
         }
+        // Ask once, explicitly; the user can change this profile later in Settings.
+        XeroxDeviceMode.showInitialSetupIfNeeded(this)
         loadBackground()
         ThemeEngine.getInstance().addRefreshListener(themeRefreshListener)
 

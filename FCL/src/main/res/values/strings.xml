@@ -1733,4 +1733,12 @@
     <string name="xerox_clicker" translatable="false">Auto Clicker</string>
     <string name="xerox_clicker_point" translatable="false">حط النقطة</string>
     <string name="xerox_clicker_toggle" translatable="false">Start / Stop</string>
+
+    <string name="xerox_device_mode_title">Choose your device layout</string>
+    <string name="xerox_device_mode_message">Select the layout profile you want XEROX Launcher to use. You can change this later in Settings.</string>
+    <string name="xerox_device_mode_mobile">Mobile phone</string>
+    <string name="xerox_device_mode_tablet">Tablet</string>
+    <string name="xerox_device_mode_continue">Continue</string>
+    <string name="xerox_device_mode_setting">Device layout profile</string>
+    <string name="xerox_device_mode_setting_desc">Choose Mobile or Tablet manually. This setting is not selected automatically.</string>
 </resources>

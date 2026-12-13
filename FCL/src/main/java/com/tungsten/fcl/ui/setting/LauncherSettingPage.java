@@ -30,6 +30,7 @@ import com.tungsten.fcl.R;
 import com.tungsten.fcl.activity.MainActivity;
 import com.tungsten.fcl.databinding.PageSettingListBinding;
 import com.tungsten.fcl.setting.DownloadSource;
+import com.tungsten.fcl.xerox.XeroxDeviceMode;
 import com.tungsten.fcl.upgrade.UpdateChecker;
 import com.tungsten.fclcore.mod.RemoteModCache;
 import com.tungsten.fclauncher.utils.FCLPath;
@@ -131,6 +132,9 @@ public class LauncherSettingPage extends FCLPage implements LauncherSettingAdapt
                 Task.runAsync(RemoteModCache::clear).whenComplete(Schedulers.androidUIThread(), e -> {
                     Toast.makeText(getContext(), getContext().getString(R.string.settings_launcher_mod_cache_cleared), Toast.LENGTH_SHORT).show();
                 }).start();
+                break;
+            case DEVICE_MODE:
+                XeroxDeviceMode.showChooser(getActivity());
                 break;
             case REQUEST_AUDIO:
                 if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.RECORD_AUDIO)

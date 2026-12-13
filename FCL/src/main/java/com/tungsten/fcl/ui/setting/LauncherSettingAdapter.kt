@@ -36,6 +36,7 @@ enum class LauncherSettingTag {
     EXPORT_LOG,
     REQUEST_AUDIO,
     CLEAR_MOD_CACHE,
+    DEVICE_MODE,
     THEME_COLOR_RESET,
     THEME_COLOR_FETCH,
     THEME_COLOR_SET,
@@ -171,6 +172,11 @@ class LauncherSettingAdapter(
                 R.string.settings_launcher_request_recording_permission,
                 listOf(Triple(0, R.string.settings_launcher_request, LauncherSettingTag.REQUEST_AUDIO)),
                 R.string.settings_launcher_request_recording_permission_desc,
+            ),
+            Row.ButtonRow(
+                R.string.xerox_device_mode_setting,
+                listOf(Triple(0, R.string.button_set, LauncherSettingTag.DEVICE_MODE)),
+                R.string.xerox_device_mode_setting_desc,
             ),
             Row.SwitchRow(
                 R.string.settings_launcher_exit_after_launching,

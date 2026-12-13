@@ -1,0 +1,13 @@
+XEROX Launcher – v4 Tablet & Mobile Hotfix
+Patch bundle for the complete FoldCraftLauncher-1.3.5.2 source tree.
+
+Apply:
+1. Extract the original FoldCraftLauncher-1.3.5.2 source archive.
+2. Extract this patch into the extracted project root, allowing files to be replaced.
+3. Open the project root (the folder containing settings.gradle.kts) in Android Studio.
+4. Build/install and test on both a phone and a tablet.
+
+This patch includes the user's existing XEROX-v4 changes plus the new hotfix files.
+It does not contain a prebuilt APK. A build could not be run in this environment
+because the Gradle wrapper could not download Gradle 8.14.4 and no Android SDK
+was installed.
